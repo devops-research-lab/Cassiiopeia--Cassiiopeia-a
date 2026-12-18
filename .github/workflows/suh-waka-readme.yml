@@ -1,71 +1,45 @@
 name: SUH-WAKA-README
-
-on:
-  schedule:
-    # 스케줄
-    - cron: '30 18 * * *'
-  workflow_dispatch:
-
 permissions:
   contents: write
   actions: read
   pull-requests: read
   issues: read
-
 jobs:
   update-readme:
     name: suh-update-readme-metrics
     runs-on: ubuntu-latest
     steps:
-      - name: waka-stats
-        uses: anmol098/waka-readme-stats@master
-        with:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          GH_TOKEN: ${{ secrets._GITHUB_PAT_TOKEN }}
-          
-          # 기본 정보 표시
-          SHOW_SHORT_INFO: "True"
-          SHOW_LINES_OF_CODE: "True"
-          SHOW_PROFILE_VIEWS: "True"
-          
-          # 차트 및 그래프
-          SHOW_LOC_CHART: "False"
-          
-          # 프로젝트 및 언어 통계
-          SHOW_PROJECTS: "True"
-          SHOW_LANGUAGE: "True"
-          SHOW_LANGUAGE_PER_REPO: "True"
-          
-          # 시간대별 활동
-          SHOW_DAYS_OF_WEEK: "True"
-          SHOW_COMMIT: "True"
-          SHOW_TIMEZONE: "True"
-          SHOW_TOTAL_CODE_TIME: "True"
-          
-          # 개발 환경
-          SHOW_EDITORS: "True"
-          SHOW_OS: "True"
-          
-          # 추가 통계
-          SHOW_UPDATED_DATE: "True"
-          
-          # 커밋 설정
-          COMMIT_BY_ME: "False"
-          COMMIT_MESSAGE: "📊 Updated with Dev Metrics"
-          COMMIT_SINGLE: "False"
-          
-          # 로케일 및 포맷
-          LOCALE: "ko"
-          UPDATED_DATE_FORMAT: "%Y년 %m월 %d일 %H:%M:%S UTC"
-          
-          # 기타 설정
-          SECTION_NAME: "waka"
-          SYMBOL_VERSION: "3"
-          DEBUG_LOGGING: "True"
-          
-          # 추가 가능한 옵션들
-          SHOW_TITLE: "True"
-          BLOCKS: "⣀⣄⣤⣦⣶⣷⣿"
-          TIME_RANGE: "last_7_days"
-          SHOW_TIME: "True"
-          SHOW_MASKED_TIME: "False"
+    - name: waka-stats
+      uses: anmol098/waka-readme-stats@master
+      with:
+        WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+        GH_TOKEN: ${{ secrets._GITHUB_PAT_TOKEN }}
+        SHOW_SHORT_INFO: 'True'
+        SHOW_LINES_OF_CODE: 'True'
+        SHOW_PROFILE_VIEWS: 'True'
+        SHOW_LOC_CHART: 'False'
+        SHOW_PROJECTS: 'True'
+        SHOW_LANGUAGE: 'True'
+        SHOW_LANGUAGE_PER_REPO: 'True'
+        SHOW_DAYS_OF_WEEK: 'True'
+        SHOW_COMMIT: 'True'
+        SHOW_TIMEZONE: 'True'
+        SHOW_TOTAL_CODE_TIME: 'True'
+        SHOW_EDITORS: 'True'
+        SHOW_OS: 'True'
+        SHOW_UPDATED_DATE: 'True'
+        COMMIT_BY_ME: 'False'
+        COMMIT_MESSAGE: 📊 Updated with Dev Metrics
+        COMMIT_SINGLE: 'False'
+        LOCALE: ko
+        UPDATED_DATE_FORMAT: '%Y년 %m월 %d일 %H:%M:%S UTC'
+        SECTION_NAME: waka
+        SYMBOL_VERSION: '3'
+        DEBUG_LOGGING: 'True'
+        SHOW_TITLE: 'True'
+        BLOCKS: ⣀⣄⣤⣦⣶⣷⣿
+        TIME_RANGE: last_7_days
+        SHOW_TIME: 'True'
+        SHOW_MASKED_TIME: 'False'
+'on':
+  workflow_dispatch: null
